@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分类文章 - TechBlog</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#3B82F6',
+          },
+        },
+      }
+    }
+  </script>
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto { content-visibility: auto; }
+      .card-hover {@apply hover:shadow-lg transition-all duration-300 hover:-translate-y-1; }
+    }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+  <!-- 导航栏（与首页一致） -->
+  <nav class="bg-white shadow-sm sticky top-0 z-10">
+    <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+      <a href="index.html" class="text-2xl font-bold text-primary">TechBlog</a>
+      <div class="hidden md:flex space-x-8">
+        <a href="index.html" class="hover:text-primary transition-colors">首页</a>
+        <a href="categories.html" class="hover:text-primary transition-colors">分类</a>
+        <a href="about.html" class="hover:text-primary transition-colors">关于</a>
+      </div>
+      <button class="md:hidden text-gray-600">☰</button>
+    </div>
+  </nav>
+
+  <!-- 主内容区：先显示分类信息，再显示文章列表 -->
+  <div class="container mx-auto px-4 py-8">
+    <div id="category-info" class="mb-8"></div>
+    <div id="posts-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+  </div>
+
+  <footer class="bg-white mt-12 py-6 border-t">
+    <div class="container mx-auto px-4 text-center text-gray-500">
+      <p>© 2025 TechBlog. 用技术分享世界</p>
+    </div>
+  </footer>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/category-posts.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <title>技术博客 - 分类</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body class="bg-gray-50">
+  <!-- 导航栏（和首页相同） -->
+  <nav class="bg-white shadow-sm">
+    <div class="container mx-auto px-4 py-4 flex justify-between">
+      <a href="index.html" class="text-xl font-bold text-blue-600">TechBlog</a>
+      <div class="space-x-6">
+        <a href="index.html" class="hover:text-blue-600">首页</a>
+        <a href="categories.html" class="hover:text-blue-600">分类</a>
+        <a href="about.html" class="hover:text-blue-600">关于</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 分类列表区域 -->
+  <div class="container mx-auto px-4 py-8">
+    <h1 class="text-3xl font-bold mb-8">文章分类</h1>
+    <div id="categories-container" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+  </div>
+
+  <script src="js/supabase.js"></script>
+  <script src="js/categories.js"></script>
+</body>
+</html>
